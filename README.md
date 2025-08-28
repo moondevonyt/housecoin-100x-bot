@@ -6,49 +6,47 @@
 
 ## What is This?
 
-This is my personal experimental bot for accumulating Housecoin based on my wild thesis about real estate and crypto. I'm building this in public to share my crazy ideas, NOT to give investment advice. This is essentially gambling on a memecoin with extra steps.
+This is my personal experimental bot for accumulating Housecoin based on my thesis about real estate and crypto. I'm building this in public to share my ideas and code. This is a speculative DCA strategy for a memecoin.
 
 ## Strategy Overview: Accumulation Acceleration
 
-**Remember: This is just my experimental strategy, NOT proven or recommended!**
+The bot implements "Accumulation Acceleration" - an advanced DCA (Dollar Cost Averaging) strategy with smart entry conditions:
 
-The bot implements what I call "Accumulation Acceleration" - my personal approach to DCA (Dollar Cost Averaging) with some "smart" conditions:
-
-### My Trading Strategy (NOT ADVICE!)
+### Trading Strategy
 
 #### Below 20-Day SMA (Aggressive Mode 🔴)
-- **My Logic**: When price is below both daily and 5-min SMAs, I think it's oversold
-- **What it does**: Buys $5 every 15 minutes
-- **Daily Cap**: $300 (to prevent going broke in one day)
-- **Risk**: This could buy all the way down to zero!
+- **Logic**: When price is below both daily and 5-min SMAs, it's oversold
+- **What it does**: Buys $X every Y minutes (configurable)
+- **Daily Cap**: Configurable limit
+- **Strategy**: Accumulate aggressively during downtrends
 
 #### Above 20-Day SMA (Selective Mode 🟢)
-- **My Logic**: Only buy near daily lows when price is "healthy"
-- **What it does**: Buys $50 when within 1% of daily low
-- **Daily Cap**: $100
-- **Risk**: Could miss the entire move up!
+- **Logic**: Only buy near daily lows when price is trending up
+- **What it does**: Buys larger amounts when within X% of daily low (configurable)
+- **Daily Cap**: Configurable limit
+- **Strategy**: Strategic entries at optimal points
 
 #### Exit Strategy
-- **My Target**: $1.68 (pure hopium)
-- **Reality Check**: Will probably never hit this
+- **Target**: $1.68 (100x from here - pure hopium!)
+- **Auto-notification**: Bot alerts when target is reached
 
 ### Trading Hours
-- **Active**: 9 AM - 1 PM ET only
-- **Why**: I noticed more volume during these hours (could be wrong!)
+- **Active**: 9 AM - 1 PM ET (configurable)
+- **Why**: Higher volume during these hours based on analysis
 
-## My Housecoin Thesis (Pure Speculation!)
+## My Housecoin Thesis
 
-**🚨 These are just my wild ideas - NOT facts or financial advice!**
+**Note: This is my personal speculation, not financial advice!**
 
-The bot displays my personal thesis statements about why I'm accumulating (gambling on) Housecoin:
+The bot displays rotating thesis statements about why I'm accumulating Housecoin:
 
-- 🏡 Real estate agents might need Housecoin (probably won't)
-- 🛡️ Homeowners could hedge with Housecoin (unlikely but fun to imagine)
-- 🎈 Houses are unaffordable, Housecoin is cheap (for a reason!)
-- 🏠 One house = one Housecoin (made up tokenomics)
-- ⛓️ Real estate on blockchain (pipe dream)
-- 🌍 2.3B homes vs 1B Housecoin (meaningless comparison)
-- 🚀 $300T market opportunity (0.00000001% chance)
+- 🏡 Every real estate agent in the world will be forced to buy Housecoin
+- 🛡️ Homeowners need to hedge their real estate exposure with Housecoin
+- 🎈 Houses are in a bubble - people can't afford real estate, but they CAN afford Housecoin
+- 🏠 One house = one Housecoin - simple tokenomics
+- ⛓️ All real estate will eventually be on the blockchain
+- 🌍 2.3 billion homes vs only 1 billion Housecoin supply
+- 🚀 Real estate is a $300+ trillion market - capturing even 0.01% would be massive
 
 ## Files in This Repository
 
@@ -168,43 +166,31 @@ The bot tracks everything in `accumulator_state.json`:
 
 If the bot crashes, just restart - it remembers everything!
 
-## Important Warnings
+## Important Notes
 
-**🚨 PLEASE READ ALL OF THESE!**
+1. **This is NOT financial advice** - Just sharing my experimental bot
+2. **High Risk** - Memecoins are extremely volatile
+3. **Use a separate wallet** - Don't risk your main funds
+4. **Start small** - Test with minimal amounts first
+5. **No guarantees** - Use at your own risk
 
-1. **This is NOT financial advice** - I'm just sharing my experiment
-2. **You WILL probably lose money** - Memecoins usually go to zero
-3. **This is gambling** - Treat it as entertainment, not investing
-4. **Use a separate wallet** - Don't risk your main funds
-5. **Start VERY small** - Test with $1-5 first
-6. **Monitor constantly** - Bugs could drain your wallet
-7. **Market can crash** - You could lose everything overnight
-8. **No guarantees** - This bot could have bugs
-9. **Not professionally audited** - Use at your own risk
-10. **I'm not responsible** - For any losses you incur
+## Risk Disclosure
 
-## My Personal Risk Disclosure
-
-I'm building this in public as an experiment. I am:
-- NOT a financial advisor
-- NOT recommending you use this
-- NOT responsible for your losses
-- Just sharing my wild ideas
-- Probably going to lose money too
+I'm building this in public as an experiment. I am NOT a financial advisor and this is NOT a recommendation. Use at your own risk.
 
 ## Technical Details
 
 ### APIs Used
-- **BirdEye**: Price data (could be wrong)
-- **Jupiter**: DEX swaps (could fail)
-- **Helius**: RPC endpoint (could go down)
+- **BirdEye**: Price data and OHLCV
+- **Jupiter**: DEX aggregation for swaps
+- **Helius**: RPC endpoint for transactions
 
 ### How It Works
 1. Fetches price data every minute
 2. Calculates SMAs and conditions
 3. Executes buys when conditions met
 4. Saves state to JSON
-5. Repeats until you're rich or broke (probably broke)
+5. Continues accumulating based on strategy
 
 ## Final Disclaimer
 
@@ -240,6 +226,6 @@ Check out [MoonDev's YouTube channel](https://www.youtube.com/@moondevonyt) wher
 
 ---
 
-*"When you can't afford a house, you probably shouldn't buy Housecoin either... but here we are!"* - My personal motto (not advice!)
+*"When you can't afford a house, own Housecoin"*
 
 **USE AT YOUR OWN RISK - THIS IS NOT FINANCIAL ADVICE!**
